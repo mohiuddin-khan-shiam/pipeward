@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a false positive, false negative, parser issue, or crash in pipeward.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Minimal workflow YAML
+      description: Sanitized snippet that reproduces the issue (never paste real secrets).
+      render: yaml
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: pipeward version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version & OS
+      placeholder: "Python 3.12 on Ubuntu 24.04 / Windows 11"

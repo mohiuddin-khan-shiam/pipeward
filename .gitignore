@@ -1,0 +1,30 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Packaging / build artifacts
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Coverage & local reports
+.coverage
+htmlcov/
+*.sarif
+pipeward-report.html
+
+# IDE / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

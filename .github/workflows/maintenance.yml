@@ -1,0 +1,68 @@
+name: Weekly Maintenance
+
+on:
+  schedule:
+    - cron: '41 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Weekly health audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --extra dev
+
+      - name: Run test suite
+        run: uv run pytest
+
+      - name: Run ruff check and format verification
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Run mypy
+        run: uv run mypy src
+
+      - name: Verify local Markdown links
+        run: |
+          uv run python -c "
+          import re, pathlib, sys
+          missing = []
+          link_re = re.compile(r'\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)')
+          for md in sorted(pathlib.Path('.').glob('*.md')):
+              text = md.read_text(encoding='utf-8')
+              for target in link_re.findall(text):
+                  if '://' in target or target.startswith('mailto:'):
+                      continue
+                  if not (md.parent / target).exists():
+                      missing.append(f'{md}: missing {target}')
+          if missing:
+              print('\n'.join(missing))
+              sys.exit(1)
+          print('All local Markdown links resolved cleanly.')
+          "
+
+      - name: Write self-scan and inventory summary
+        run: |
+          uv run pipeward scan .github/workflows --format markdown --fail-on error >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          uv run pipeward summary .github/workflows examples/ --format markdown >> "$GITHUB_STEP_SUMMARY"

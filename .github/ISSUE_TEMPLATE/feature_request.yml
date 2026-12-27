@@ -1,0 +1,24 @@
+name: Feature or rule request
+description: Propose a new lint rule, reporter format, or workflow inventory metric.
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: What GitHub Actions risk or hygiene gap should pipeward catch?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Suggested rule ID/severity, example triggering YAML, and remediation guidance.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Optional links to GitHub docs, CWE entries, or security advisories.

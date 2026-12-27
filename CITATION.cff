@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use pipeward in security audits or research, please cite it using this metadata."
+title: "pipeward: Zero-execution GitHub Actions security, deprecation, permissions, and cost-hygiene linter"
+version: 0.1.0
+date-released: 2026-12-27
+license: MIT
+repository-code: "https://github.com/mohiuddin-khan-shiam/pipeward"
+authors:
+  - family-names: "Khan Shiam"
+    given-names: "S. M. Mohiuddin"
+keywords:
+  - github-actions
+  - static-analysis
+  - security
+  - sarif
+  - ci-cd

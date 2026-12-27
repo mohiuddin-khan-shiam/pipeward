@@ -1,0 +1,84 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pipeward"
+version = "0.1.0"
+description = "Zero-execution GitHub Actions security, deprecation, permissions, and cost-hygiene linter with SARIF and Markdown reporting."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "S. M. Mohiuddin Khan Shiam" },
+]
+keywords = [
+  "github-actions",
+  "security",
+  "linter",
+  "ci-cd",
+  "sarif",
+  "devsecops",
+  "yaml",
+  "static-analysis",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+  "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.4.0",
+  "mypy>=1.10.0",
+  "types-PyYAML>=6.0.12",
+]
+
+[project.scripts]
+pipeward = "pipeward.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mohiuddin-khan-shiam/pipeward"
+Repository = "https://github.com/mohiuddin-khan-shiam/pipeward"
+Issues = "https://github.com/mohiuddin-khan-shiam/pipeward/issues"
+Changelog = "https://github.com/mohiuddin-khan-shiam/pipeward/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pipeward"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+warn_return_any = true
+warn_unreachable = true
+mypy_path = "src"
+packages = ["pipeward"]
