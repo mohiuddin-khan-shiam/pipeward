@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.25.0"]
+requires = ["hatchling>=1.33.0"]
 build-backend = "hatchling.build"
 
 [project]
@@ -42,10 +42,10 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-  "pytest>=8.0.0",
-  "ruff>=0.4.0",
-  "mypy>=1.10.0",
-  "types-PyYAML>=6.0.12",
+  "pytest>=9.2.0",
+  "ruff>=0.17.8",
+  "mypy>=2.5.0",
+  "types-PyYAML>=6.0.12.20261223",
 ]
 
 [project.scripts]
